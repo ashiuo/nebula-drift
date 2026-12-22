@@ -1,0 +1,105 @@
+:root {
+  color-scheme: dark;
+  --bg: #07090f;
+  --panel: #111827;
+  --panel-2: #0f172a;
+  --text: #e5e7eb;
+  --accent: #38bdf8;
+  --muted: #94a3b8;
+  --line: #334155;
+  --good: #4ade80;
+  --warp: #5b21b6;
+  --ease: cubic-bezier(.34, 1.56, .64, 1);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0f172a, var(--bg));
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+}
+main { max-width: 720px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.4rem; margin: 0; }
+h2 { margin: 0; font-size: 1.15rem; }
+#sector { color: var(--accent); font-size: .9rem; margin-bottom: 6px; }
+#ore { font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#rate { color: var(--muted); margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+
+#event {
+  max-height: 0; opacity: 0; overflow: hidden;
+  background: #3f2e0b; border: 1px solid #a16207; color: #fde68a;
+  border-radius: 10px; padding: 0 12px; margin-bottom: 10px; font-size: .95rem;
+  transition: max-height .35s ease, opacity .35s ease, padding .35s ease;
+}
+#event.show { max-height: 60px; opacity: 1; padding: 10px 12px; }
+
+#mine {
+  width: 100%; padding: 26px; font-size: 1.1rem; font-weight: 600;
+  border: 0; border-radius: 14px; background: var(--accent); color: #022;
+  cursor: pointer; touch-action: manipulation; user-select: none;
+  transition: transform .12s var(--ease), box-shadow .2s;
+}
+#mine:hover { box-shadow: 0 0 24px 2px rgba(56, 189, 248, .35); }
+#mine:active { transform: scale(.96); }
+
+.section {
+  margin-top: 18px; font-size: .8rem; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--muted);
+}
+.upg {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px; margin: 8px 0; transition: border-color .2s, transform .2s var(--ease);
+}
+.upg:hover { border-color: #475569; }
+.upg .info { min-width: 0; }
+.upg .name { font-weight: 600; }
+.small { color: var(--muted); font-size: .85rem; }
+
+.buy {
+  background: #1e293b; color: var(--text); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 12px; cursor: pointer; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: transform .12s var(--ease), background .2s, opacity .2s;
+}
+.buy:not(:disabled):hover { background: #273549; }
+.buy:not(:disabled):active { transform: scale(.93); }
+.buy:disabled { opacity: .4; cursor: default; }
+
+#warpBox { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: .9rem; }
+#warp {
+  width: 100%; margin-top: 10px; padding: 14px; border: 0; border-radius: 10px;
+  background: var(--warp); color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer;
+  transition: transform .12s var(--ease), background .2s, opacity .2s;
+}
+#warp:not(:disabled):hover { background: #6d28d9; }
+#warp:not(:disabled):active { transform: scale(.97); }
+#warp:disabled { opacity: .4; cursor: default; }
+
+#menuBtn {
+  position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); right: 10px;
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid transparent;
+  background: transparent; color: var(--muted); opacity: .3; cursor: pointer;
+  font-size: 16px; display: flex; align-items: center; justify-content: center;
+  transition: opacity .25s, background .25s, transform .2s var(--ease); z-index: 20;
+}
+#menuBtn:hover { opacity: .9; background: #1e293b; }
+#menuBtn:active { transform: scale(.9); }
+
+.ach, .cargo-row {
+  display: flex; gap: 10px; align-items: center; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 6px 0;
+}
+.ach .mark { width: 22px; text-align: center; color: #475569; font-weight: 700; }
+.ach.done { border-color: #166534; }
+.ach.done .mark, .ach.done .name { color: var(--good); }
+.cargo-row { justify-content: space-between; }
+.tier-common { color: #cbd5e1; }
+.tier-uncommon { color: #86efac; }
+.tier-rare { color: #7dd3fc; }
+.tier-legendary { color: #fcd34d; }
+.tier-epic { color: #c084fc; }
+.tier-godlike { color: #f472b6; }
