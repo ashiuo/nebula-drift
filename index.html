@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nebula Drift Idle</title>
+  <meta name="claude:search" content="A space idle game where you mine ores of different rarities, buy drones and ships, trigger events and popups, colonize planets, forge ore into production and warp for permanent bonuses.">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/popups.css">
+  <link rel="stylesheet" href="css/effects.css">
+</head>
+<body>
+  <button id="menuBtn" aria-label="Menu" title="Menu">☰</button>
+
+  <main>
+    <h1>Nebula Drift</h1>
+    <div id="sector"></div>
+    <div id="ore">0</div>
+    <div id="rate"></div>
+    <div id="event"></div>
+    <button id="mine">Mine asteroid</button>
+
+    <div class="section">Upgrades</div>
+    <div id="upgrades"></div>
+
+    <div class="section">Ore Forge</div>
+    <div class="upg">
+      <div class="info">
+        <div class="name">Forge stock: <span id="forgeAmt">0</span></div>
+        <div class="small" id="forgeDesc"></div>
+      </div>
+      <button class="buy" id="forgeBtn">Convert all ore</button>
+    </div>
+
+    <div class="section">Planets <span id="planetCount"></span></div>
+    <div id="planets"></div>
+
+    <div id="warpBox">
+      <div id="warpInfo"></div>
+      <button id="warp">Warp</button>
+    </div>
+  </main>
+
+  <div id="menu" class="overlay" aria-hidden="true">
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+      <div class="phead">
+        <h2 id="menuTitle">Menu</h2>
+        <button id="closeBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="pstats" id="stats"></div>
+      <div class="pbody">
+        <div class="section">Cargo</div>
+        <div id="cargo"></div>
+        <div class="section">Achievements <span id="achCount"></span></div>
+        <div id="achList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal" class="overlay" aria-hidden="true">
+    <div class="panel modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle"></h2>
+      <div id="modalBody"></div>
+      <div id="modalButtons" class="btns"></div>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
