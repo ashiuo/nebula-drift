@@ -1,0 +1,20 @@
+.float {
+  position: fixed; pointer-events: none; font-weight: 700; z-index: 5;
+  font-variant-numeric: tabular-nums; color: #bae6fd;
+  text-shadow: 0 0 8px rgba(56, 189, 248, .8);
+  animation: floatup .8s ease-out forwards;
+}
+.float.rare { color: #f472b6; font-size: 1.2rem; text-shadow: 0 0 12px rgba(244, 114, 182, .9); }
+@keyframes floatup {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -60px) scale(1.3); }
+}
+
+#mine.pop { animation: mpop .25s var(--ease); }
+@keyframes mpop { 0% { transform: scale(.94); } 100% { transform: scale(1); } }
+
+.upg.flash { animation: rowflash .45s ease; }
+@keyframes rowflash {
+  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, .6); transform: scale(1.02); }
+  100% { box-shadow: 0 0 0 12px rgba(74, 222, 128, 0); transform: scale(1); }
+}
